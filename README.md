@@ -5,8 +5,9 @@ Personal Claude Code configuration, backed up so it can be restored on a new mac
 
 **Not included on purpose:** `~/.claude.json` (holds OAuth tokens and other MCP credentials —
 e.g. GitHub PAT, Supabase bearer token — in plaintext), `.credentials.json`, conversation
-history/sessions/projects, caches, telemetry, and `settings.local.json` (machine-local,
-regenerates automatically). None of that belongs in git.
+history/sessions/projects, caches, telemetry, `settings.local.json` (machine-local, regenerates
+automatically), and `~/.claude-mem/` (claude-mem's own runtime state — SQLite db, worker pid,
+logs, telemetry; regenerates on first run). None of that belongs in git.
 
 ## Prerequisites
 
@@ -16,8 +17,11 @@ regenerates automatically). None of that belongs in git.
   below are added as GitHub-sourced marketplaces and Claude Code clones them over SSH.
 - **Python 3** + **pipx** (`sudo apt install pipx` / `brew install pipx`) — needed for `graphify`
   and `spec-kit`.
-- **Node.js + npx** — needed for the `claude-flow` / `ruflo` MCP server referenced in
-  `settings.json`.
+- **Node.js 20+ + npx** — needed for the `claude-flow` / `ruflo` MCP server referenced in
+  `settings.json`, and for `claude-mem`.
+- **Bun** (`curl -fsSL https://bun.sh/install | bash`) — runs the `claude-mem` worker service.
+- **uv** (`curl -LsSf https://astral.sh/uv/install.sh | sh`) — powers `claude-mem`'s semantic
+  (vector) search via `uvx`; without it claude-mem still works but search is degraded.
 - **Docker** — only if you also wire up the `github` MCP server from `~/.claude.json` (not
   mirrored here; recreate it yourself with `claude mcp add`, see below).
 
@@ -83,6 +87,11 @@ init added.
    # Warp terminal integration (already in known_marketplaces.json, reinstall if missing)
    claude plugin marketplace add warpdotdev/claude-code-warp
    claude plugin install warp@claude-code-warp
+
+   # claude-mem — persistent cross-session memory (prefer this over marketplace add + install:
+   # it also sets up the worker service, SQLite db, and ~/.claude-mem/settings.json)
+   npx claude-mem install
+   npx claude-mem start
    ```
    Note: the marketplace registered from `freshtechbro/claudedesignskills` names itself
    `claude-design-skillstack` internally — that's the marketplace id to use in `plugin@marketplace`,
@@ -111,10 +120,13 @@ with the rest of it. If you want hooks again, add a `hooks` block to `settings.j
 `claude/skills/hooks-automation/SKILL.md` (mirrored in this repo) for the coordination-hook
 patterns (pre/post task, session lifecycle, Git integration) that skill was designed around.
 
-Two things still bring their own hooks without touching `settings.json`:
+Three things still bring their own hooks without touching `settings.json`:
 - **`warp@claude-code-warp`** (plugin) — ships `hooks/hooks.json` inside the plugin package
   itself, wired automatically on install to emit Warp notifications/status events. Nothing to
   configure.
+- **`claude-mem@thedotmack`** (plugin) — registers 5 lifecycle hooks (bundled in the plugin
+  package, not in `settings.json`) that capture session activity for its memory worker. Its own
+  config lives in `~/.claude-mem/settings.json` (not mirrored — machine-local runtime state).
 - **`v3-cli-modernization`** (skill) — documents a *hooks system enhancement* for claude-flow v3
   (interactive prompts, command decomposition) but doesn't register anything live; it's guidance
   for building that system, not an installed hook.
@@ -200,6 +212,7 @@ The remaining 33 were bulk-scaffolded by `ruflo init` (claude-flow v3 skill pack
 | Plugin | Purpose | Example |
 |---|---|---|
 | `warp@claude-code-warp` | Native Warp terminal notifications + session-status indicators for Claude Code. | Just run Claude Code inside Warp — no invocation needed, it hooks session events automatically. |
+| `claude-mem@thedotmack` | Persistent memory across sessions: captures agent activity via lifecycle hooks, compresses it, and retrieves relevant context automatically in future conversations (semantic search over a local SQLite + vector store, web viewer on `localhost:37700`). | Nothing to invoke for normal use — context injects automatically. Explicit lookup: `/mem-search "what did we decide about the auth flow?"`. Tag anything private with `<private>...</private>` to keep it out of storage. |
 | `ponytail@ponytail` | Nudges the agent toward minimal, necessary code (decision ladder: skip → reuse → stdlib → one-liner → write). | `/ponytail-review` to audit the current diff for over-engineering; `/ponytail full` to raise intensity. |
 | `ui-ux-pro-max@ui-ux-pro-max-skill` | Design-system generator: 84 UI styles, 192 color palettes, 74 font pairings, industry-specific reasoning rules. Auto-activates on UI/UX requests. | "Build a landing page for my SaaS product" — no slash command needed. |
 | `threejs-webgl` | Three.js 3D scenes, WebGL/WebGPU rendering, cameras, materials, lights. | "Create a Three.js scene with PBR materials and orbit controls" |

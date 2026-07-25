@@ -250,6 +250,16 @@
         "lastUpdated": "2026-07-25T00:05:39.700Z",
         "gitCommitSha": "1307d97a72e6c1cda572cb65471ae5ce82995218"
       }
+    ],
+    "claude-mem@thedotmack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/thedotmack/claude-mem/13.12.4",
+        "version": "13.12.4",
+        "installedAt": "2026-07-25T00:23:03.494Z",
+        "lastUpdated": "2026-07-25T00:23:03.494Z",
+        "gitCommitSha": "132b46343e60ecf4057c427736c57b08f7615dfe"
+      }
     ]
   }
 }

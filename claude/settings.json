@@ -38,7 +38,8 @@
     "substance-3d-texturing@claude-design-skillstack": true,
     "threejs-webgl@claude-design-skillstack": true,
     "web3d-integration-patterns@claude-design-skillstack": true,
-    "ui-ux-pro-max@ui-ux-pro-max-skill": true
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true,
+    "claude-mem@thedotmack": true
   },
   "extraKnownMarketplaces": {
     "claude-code-warp": {
@@ -69,6 +70,12 @@
       "source": {
         "source": "github",
         "repo": "freshtechbro/claudedesignskills"
+      }
+    },
+    "thedotmack": {
+      "source": {
+        "source": "github",
+        "repo": "thedotmack/claude-mem"
       }
     }
   },
