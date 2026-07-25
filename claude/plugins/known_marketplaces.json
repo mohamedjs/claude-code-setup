@@ -5,7 +5,7 @@
       "repo": "anthropics/claude-plugins-official"
     },
     "installLocation": "/home/mohamed/.claude/plugins/marketplaces/claude-plugins-official",
-    "lastUpdated": "2026-07-20T22:47:47.158Z"
+    "lastUpdated": "2026-07-24T23:44:24.023Z"
   },
   "claude-code-warp": {
     "source": {
@@ -14,5 +14,37 @@
     },
     "installLocation": "/home/mohamed/.claude/plugins/marketplaces/claude-code-warp",
     "lastUpdated": "2026-07-18T02:28:46.037Z"
+  },
+  "ruflo": {
+    "source": {
+      "source": "github",
+      "repo": "ruvnet/ruflo"
+    },
+    "installLocation": "/home/mohamed/.claude/plugins/marketplaces/ruflo",
+    "lastUpdated": "2026-07-23T03:31:12.736Z"
+  },
+  "ponytail": {
+    "source": {
+      "source": "github",
+      "repo": "DietrichGebert/ponytail"
+    },
+    "installLocation": "/home/mohamed/.claude/plugins/marketplaces/ponytail",
+    "lastUpdated": "2026-07-24T23:57:13.989Z"
+  },
+  "ui-ux-pro-max-skill": {
+    "source": {
+      "source": "github",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    "installLocation": "/home/mohamed/.claude/plugins/marketplaces/ui-ux-pro-max-skill",
+    "lastUpdated": "2026-07-25T00:01:22.176Z"
+  },
+  "claude-design-skillstack": {
+    "source": {
+      "source": "github",
+      "repo": "freshtechbro/claudedesignskills"
+    },
+    "installLocation": "/home/mohamed/.claude/plugins/marketplaces/claude-design-skillstack",
+    "lastUpdated": "2026-07-25T00:01:28.329Z"
   }
 }

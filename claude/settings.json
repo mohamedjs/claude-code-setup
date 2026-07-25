@@ -1,124 +1,44 @@
 {
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_FLOW_V3_ENABLED": "true",
+    "CLAUDE_FLOW_HOOKS_ENABLED": "true"
+  },
   "permissions": {
     "allow": [
-      "mcp__lean-ctx__ctx_read",
-      "mcp__lean-ctx__ctx_search",
-      "mcp__lean-ctx__ctx_tree",
-      "mcp__lean-ctx__ctx_overview",
-      "mcp__lean-ctx__ctx_plan",
-      "mcp__lean-ctx__ctx_metrics",
-      "mcp__lean-ctx__ctx_compress",
-      "mcp__lean-ctx__ctx_session",
-      "mcp__lean-ctx__ctx_knowledge",
-      "mcp__lean-ctx__ctx_graph",
-      "mcp__lean-ctx__ctx_retrieve",
-      "mcp__lean-ctx__ctx_provider"
-    ],
-    "deny": [
-      "Read",
-      "Grep",
-      "Glob"
+      "Bash(npx @claude-flow*)",
+      "Bash(npx claude-flow*)",
+      "Bash(node .claude/*)",
+      "mcp__claude-flow__*"
     ]
   },
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/mohamed/.local/bin/lean-ctx hook observe"
-          }
-        ]
-      },
-      {
-        "matcher": "Read",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/mohamed/.local/bin/lean-ctx hook read-dedup"
-          }
-        ]
-      }
-    ],
-    "PreCompact": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/mohamed/.local/bin/lean-ctx hook observe"
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": "Bash|bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/mohamed/.local/bin/lean-ctx hook rewrite"
-          }
-        ]
-      },
-      {
-        "matcher": "Read|read|ReadFile|read_file|View|view|Grep|grep|Search|search|ListFiles|list_files|ListDirectory|list_directory|Glob|glob",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/mohamed/.local/bin/lean-ctx hook redirect"
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/mohamed/.local/bin/lean-ctx hook observe"
-          }
-        ]
-      }
-    ],
-    "SessionStart": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/mohamed/.local/bin/lean-ctx hook observe"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/mohamed/.local/bin/lean-ctx hook observe"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/mohamed/.local/bin/lean-ctx hook observe"
-          }
-        ]
-      }
-    ]
-  },
+  "model": "opus",
   "enabledPlugins": {
-    "warp@claude-code-warp": true
+    "warp@claude-code-warp": true,
+    "ponytail@ponytail": true,
+    "aframe-webxr@claude-design-skillstack": true,
+    "animated-component-libraries@claude-design-skillstack": true,
+    "animejs@claude-design-skillstack": true,
+    "babylonjs-engine@claude-design-skillstack": true,
+    "barba-js@claude-design-skillstack": true,
+    "blender-web-pipeline@claude-design-skillstack": true,
+    "gsap-scrolltrigger@claude-design-skillstack": true,
+    "lightweight-3d-effects@claude-design-skillstack": true,
+    "locomotive-scroll@claude-design-skillstack": true,
+    "lottie-animations@claude-design-skillstack": true,
+    "modern-web-design@claude-design-skillstack": true,
+    "motion-framer@claude-design-skillstack": true,
+    "pixijs-2d@claude-design-skillstack": true,
+    "playcanvas-engine@claude-design-skillstack": true,
+    "react-spring-physics@claude-design-skillstack": true,
+    "react-three-fiber@claude-design-skillstack": true,
+    "rive-interactive@claude-design-skillstack": true,
+    "scroll-reveal-libraries@claude-design-skillstack": true,
+    "spline-interactive@claude-design-skillstack": true,
+    "substance-3d-texturing@claude-design-skillstack": true,
+    "threejs-webgl@claude-design-skillstack": true,
+    "web3d-integration-patterns@claude-design-skillstack": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true
   },
   "extraKnownMarketplaces": {
     "claude-code-warp": {
@@ -126,8 +46,33 @@
         "source": "github",
         "repo": "warpdotdev/claude-code-warp"
       }
+    },
+    "ruflo": {
+      "source": {
+        "source": "github",
+        "repo": "ruvnet/ruflo"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "ui-ux-pro-max-skill": {
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+      }
+    },
+    "claude-design-skillstack": {
+      "source": {
+        "source": "github",
+        "repo": "freshtechbro/claudedesignskills"
+      }
     }
   },
   "advisorModel": "opus",
-  "theme": "dark"
+  "theme": "dark",
+  "agentPushNotifEnabled": true
 }

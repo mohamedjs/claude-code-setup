@@ -10,6 +10,246 @@
         "lastUpdated": "2026-07-18T02:28:46.364Z",
         "gitCommitSha": "e0e18e162aa5ec97a6d4cecdf66b08b75eb1e149"
       }
+    ],
+    "ponytail@ponytail": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/ponytail/ponytail/4.8.4",
+        "version": "4.8.4",
+        "installedAt": "2026-07-24T23:57:17.388Z",
+        "lastUpdated": "2026-07-24T23:57:17.388Z",
+        "gitCommitSha": "16f29800fd2681bdf24f3eb4ccffe38be3baec6b"
+      }
+    ],
+    "aframe-webxr@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/aframe-webxr/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:08.057Z",
+        "lastUpdated": "2026-07-25T00:05:08.057Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "animated-component-libraries@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/animated-component-libraries/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:08.955Z",
+        "lastUpdated": "2026-07-25T00:05:08.955Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "animejs@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/animejs/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:09.814Z",
+        "lastUpdated": "2026-07-25T00:05:09.814Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "babylonjs-engine@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/babylonjs-engine/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:10.725Z",
+        "lastUpdated": "2026-07-25T00:05:10.725Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "barba-js@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/barba-js/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:11.606Z",
+        "lastUpdated": "2026-07-25T00:05:11.606Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "blender-web-pipeline@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/blender-web-pipeline/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:12.473Z",
+        "lastUpdated": "2026-07-25T00:05:12.473Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "gsap-scrolltrigger@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/gsap-scrolltrigger/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:13.340Z",
+        "lastUpdated": "2026-07-25T00:05:13.340Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "lightweight-3d-effects@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/lightweight-3d-effects/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:14.204Z",
+        "lastUpdated": "2026-07-25T00:05:14.204Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "locomotive-scroll@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/locomotive-scroll/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:15.078Z",
+        "lastUpdated": "2026-07-25T00:05:15.078Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "lottie-animations@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/lottie-animations/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:15.959Z",
+        "lastUpdated": "2026-07-25T00:05:15.959Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "modern-web-design@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/modern-web-design/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:16.834Z",
+        "lastUpdated": "2026-07-25T00:05:16.834Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "motion-framer@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/motion-framer/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:17.722Z",
+        "lastUpdated": "2026-07-25T00:05:17.722Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "pixijs-2d@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/pixijs-2d/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:18.646Z",
+        "lastUpdated": "2026-07-25T00:05:18.646Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "playcanvas-engine@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/playcanvas-engine/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:19.546Z",
+        "lastUpdated": "2026-07-25T00:05:19.546Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "react-spring-physics@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/react-spring-physics/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:20.437Z",
+        "lastUpdated": "2026-07-25T00:05:20.437Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "react-three-fiber@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/react-three-fiber/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:21.310Z",
+        "lastUpdated": "2026-07-25T00:05:21.310Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "rive-interactive@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/rive-interactive/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:22.193Z",
+        "lastUpdated": "2026-07-25T00:05:22.193Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "scroll-reveal-libraries@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/scroll-reveal-libraries/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:23.091Z",
+        "lastUpdated": "2026-07-25T00:05:23.091Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "spline-interactive@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/spline-interactive/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:23.982Z",
+        "lastUpdated": "2026-07-25T00:05:23.982Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "substance-3d-texturing@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/substance-3d-texturing/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:24.870Z",
+        "lastUpdated": "2026-07-25T00:05:24.870Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "threejs-webgl@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/threejs-webgl/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:25.754Z",
+        "lastUpdated": "2026-07-25T00:05:25.754Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "web3d-integration-patterns@claude-design-skillstack": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/claude-design-skillstack/web3d-integration-patterns/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-07-25T00:05:26.635Z",
+        "lastUpdated": "2026-07-25T00:05:26.635Z",
+        "gitCommitSha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd"
+      }
+    ],
+    "ui-ux-pro-max@ui-ux-pro-max-skill": [
+      {
+        "scope": "user",
+        "installPath": "/home/mohamed/.claude/plugins/cache/ui-ux-pro-max-skill/ui-ux-pro-max/2.11.0",
+        "version": "2.11.0",
+        "installedAt": "2026-07-25T00:05:39.700Z",
+        "lastUpdated": "2026-07-25T00:05:39.700Z",
+        "gitCommitSha": "1307d97a72e6c1cda572cb65471ae5ce82995218"
+      }
     ]
   }
 }
