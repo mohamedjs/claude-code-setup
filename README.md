@@ -23,13 +23,19 @@ regenerates automatically). None of that belongs in git.
 
 ## What's here
 
-- `claude/` — mirrors `~/.claude/` (global `CLAUDE.md`, `settings.json`, the two non-symlinked
-  skills — `delegate` and `graphify` — and the plugin manifest: `installed_plugins.json` +
+- `claude/` — mirrors `~/.claude/` (global `CLAUDE.md`, `settings.json`, all 36 non-symlinked
+  skill directories under `claude/skills/`, and the plugin manifest: `installed_plugins.json` +
   `known_marketplaces.json`)
-- `agents-skills/` — mirrors `~/.agents/skills/`, the shared skill pack that most entries in
-  `~/.claude/skills/` symlink into
+- `agents-skills/` — mirrors `~/.agents/skills/`, the shared skill pack that the 5 symlinked
+  entries in `~/.claude/skills/` point into (`frontend-design`, `nextjs-app-router-patterns`,
+  `redux-toolkit`, `typescript-best-practices`, `vercel-react-best-practices`)
 - `claude/agents/` — four custom subagent definitions (`cto`, `frontend`, `backend`, `n8n`) used
   by the `delegate` skill's multi-agent orchestration
+
+Of the 36 mirrored skill directories, most (everything except `delegate`, `graphify`, and
+`dual-mode`) were bulk-generated in one shot by `ruflo init` (the claude-flow/ruflo package's
+scaffolding step) rather than hand-written — see the [Hooks](#hooks) section for what else that
+init added.
 
 ## Restore on a new laptop
 
@@ -39,8 +45,7 @@ regenerates automatically). None of that belongs in git.
    cp -r claude-code-setup/claude/CLAUDE.md      ~/.claude/CLAUDE.md
    cp -r claude-code-setup/claude/settings.json  ~/.claude/settings.json
    mkdir -p ~/.claude/skills ~/.claude/plugins ~/.claude/agents
-   cp -r claude-code-setup/claude/skills/delegate  ~/.claude/skills/
-   cp -r claude-code-setup/claude/skills/graphify  ~/.claude/skills/
+   cp -r claude-code-setup/claude/skills/*         ~/.claude/skills/
    cp -r claude-code-setup/claude/agents/*          ~/.claude/agents/
    cp claude-code-setup/claude/plugins/*.json      ~/.claude/plugins/
    mkdir -p ~/.agents/skills
@@ -97,6 +102,23 @@ regenerates automatically). None of that belongs in git.
      ghcr.io/github/github-mcp-server
    ```
 
+## Hooks
+
+`~/.claude/settings.json` currently defines **no hooks at all** — the only hooks that ever
+existed here belonged to `lean-ctx` (PreToolUse/PostToolUse/SessionStart/SessionEnd/Stop/
+PreCompact, routing every Read/Grep/Glob/Bash call through its binary) and were removed along
+with the rest of it. If you want hooks again, add a `hooks` block to `settings.json` — see
+`claude/skills/hooks-automation/SKILL.md` (mirrored in this repo) for the coordination-hook
+patterns (pre/post task, session lifecycle, Git integration) that skill was designed around.
+
+Two things still bring their own hooks without touching `settings.json`:
+- **`warp@claude-code-warp`** (plugin) — ships `hooks/hooks.json` inside the plugin package
+  itself, wired automatically on install to emit Warp notifications/status events. Nothing to
+  configure.
+- **`v3-cli-modernization`** (skill) — documents a *hooks system enhancement* for claude-flow v3
+  (interactive prompts, command decomposition) but doesn't register anything live; it's guidance
+  for building that system, not an installed hook.
+
 ## Inventory: agents, skills, and plugins
 
 ### Custom agents (`claude/agents/`)
@@ -110,10 +132,68 @@ regenerates automatically). None of that belongs in git.
 
 ### Skills (`claude/skills/`)
 
+Hand-written / installed individually:
+
 | Skill | Purpose | Example |
 |---|---|---|
 | `delegate` | Meta-skill: Opus plans, decomposes a task into a self-contained prompt, and dispatches it to a cheaper Claude subagent, a specialist agent, or an external CLI (`agy`, `gemini`) — then reviews the result. | `delegate claude sonnet — write unit tests for orders.service.ts` |
 | `graphify` | Parses a codebase (tree-sitter AST, fully local) into a queryable knowledge graph — god nodes, communities, cross-file call/import edges — plus an interactive `graph.html` visualization. | `/graphify .` then `/graphify query "what connects auth to database?"` |
+| `dual-mode` | Orchestrates Claude Code + headless Codex workers together (`/dual-spawn`, `/dual-coordinate`, `/dual-collect`). | `/dual-spawn — run 3 headless Codex workers over the src/api/*.ts files` |
+
+The remaining 33 were bulk-scaffolded by `ruflo init` (claude-flow v3 skill pack). Grouped by theme:
+
+**AgentDB (vector memory for agents)**
+
+| Skill | Purpose | Example |
+|---|---|---|
+| `agentdb-advanced` | QUIC sync, multi-database management, custom distance metrics, hybrid search, distributed systems. | "Set up QUIC-synced AgentDB across two agent nodes" |
+| `agentdb-learning` | 9 reinforcement-learning algorithms (Q-Learning, SARSA, Actor-Critic, Decision Transformer, …). | "Train a Q-Learning plugin on this agent's past decisions" |
+| `agentdb-memory-patterns` | Persistent memory patterns — session memory, long-term storage, pattern learning. | "Add long-term memory to this chat agent using AgentDB" |
+| `agentdb-optimization` | Quantization (4–32x memory reduction), HNSW indexing (150x faster search), caching, batching. | "This vector search is slow — optimize AgentDB with HNSW indexing" |
+| `agentdb-vector-search` | Semantic vector search for RAG / similarity matching / knowledge bases. | "Build a RAG pipeline over these docs with AgentDB vector search" |
+
+**Flow Nexus (cloud swarm platform)**
+
+| Skill | Purpose | Example |
+|---|---|---|
+| `flow-nexus-neural` | Train/deploy neural nets in distributed E2B sandboxes. | "Train a classifier on Flow Nexus using an E2B sandbox" |
+| `flow-nexus-platform` | Auth, sandboxes, app deployment, payments, challenges — general platform management. | "Deploy this app to a Flow Nexus sandbox" |
+| `flow-nexus-swarm` | Cloud AI swarm deployment + event-driven workflow automation. | "Spin up a Flow Nexus swarm to process this queue" |
+
+**GitHub swarm coordination**
+
+| Skill | Purpose | Example |
+|---|---|---|
+| `github-code-review` | AI-swarm-powered comprehensive code review. | "Run a swarm code review on PR #42" |
+| `github-multi-repo` | Cross-repo sync, architecture management, org-wide automation. | "Sync the shared config across all our repos" |
+| `github-project-management` | Swarm-coordinated issue tracking, project boards, sprint planning. | "Set up a sprint board and triage these 20 issues" |
+| `github-release-management` | Automated versioning, testing, deployment, rollback orchestration. | "Cut a release for v2.3.0 with changelog and rollback plan" |
+| `github-workflow-automation` | Intelligent CI/CD pipeline generation with adaptive coordination. | "Generate a GitHub Actions pipeline for this monorepo" |
+
+**Swarm / SPARC / v3 (claude-flow internals)**
+
+| Skill | Purpose | Example |
+|---|---|---|
+| `swarm-advanced` | Advanced orchestration patterns for research/dev/test/distributed workflows. | "Coordinate a 5-agent swarm to refactor this module" |
+| `swarm-orchestration` | Parallel task execution, dynamic topology, multi-agent coordination via agentic-flow. | "Scale this task across a mesh-topology swarm" |
+| `sparc-methodology` | Specification → Pseudocode → Architecture → Refinement → Completion multi-agent workflow. | "Run the SPARC methodology on this new feature" |
+| `stream-chain` | Stream-JSON chaining for multi-agent pipelines and sequential data transforms. | "Chain these 3 agents' outputs via stream-JSON" |
+| `pair-programming` | Driver/navigator/switch pairing modes with real-time review, TDD, security scanning. | "Start a pair-programming session in TDD mode on this bug" |
+| `reasoningbank-agentdb` | ReasoningBank adaptive learning on AgentDB (trajectory tracking, verdict judgment, replay). | "Log this decision trajectory into ReasoningBank for replay" |
+| `reasoningbank-intelligence` | Adaptive learning for pattern recognition and strategy optimization generally. | "Optimize this agent's strategy using ReasoningBank patterns" |
+| `verification-quality` | Truth scoring, code-quality verification, automatic rollback (0.95 accuracy threshold). | "Verify this agent's output against the truth-score threshold" |
+| `hooks-automation` | Pre/post-task hooks, session management, Git integration, memory coordination, neural pattern training. | "Wire a post-edit hook that auto-formats and logs to memory" |
+| `skill-builder` | Scaffolds new Claude Code Skills with correct YAML frontmatter and structure. | "Build a new skill for our internal deploy checklist" |
+| `browser` | Web browser automation with AI-optimized snapshots for claude-flow agents. | "Automate a login flow and snapshot the resulting page" |
+| `v3-cli-modernization` | CLI modernization + hooks-system enhancement design for claude-flow v3. | "Design the interactive-prompt UX for the v3 CLI" |
+| `v3-core-implementation` | DDD domains, clean architecture, DI, modular TypeScript for v3 core. | "Scaffold a new DDD bounded context for v3 core" |
+| `v3-ddd-architecture` | Domain-Driven Design architecture — bounded contexts, microkernel pattern. | "Review this module's bounded-context boundaries" |
+| `v3-integration-deep` | Deep agentic-flow@alpha integration (ADR-001) eliminating duplicate code. | "Find duplicate logic between claude-flow and agentic-flow" |
+| `v3-mcp-optimization` | MCP transport/connection-pooling/load-balancing for sub-100ms responses. | "Profile and optimize this MCP server's response time" |
+| `v3-memory-unification` | Unifies 6+ memory systems into AgentDB with HNSW indexing (ADR-006/009). | "Migrate the legacy memory store into unified AgentDB" |
+| `v3-performance-optimization` | Flash Attention speedup, 150x+ search improvements, memory reduction benchmarks. | "Benchmark and optimize this attention layer" |
+| `v3-security-overhaul` | Security architecture overhaul addressing critical CVEs, secure-by-default patterns. | "Audit this module against the v3 secure-by-default checklist" |
+| `v3-swarm-coordination` | 15-agent hierarchical-mesh coordination across security/core/integration domains. | "Coordinate the 15-agent swarm for this v3 milestone" |
 
 ### Plugins (installed via `claude plugin`, tracked in `claude/plugins/*.json`)
 
