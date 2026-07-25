@@ -5,8 +5,8 @@
 > own system prompt, model assignment, and curated skill set. The CTO leads;
 > specialized agents execute.
 >
-> **Implementation status (2026-07-23):** IMPLEMENTED. Agent definitions live in
-> `~/.claude/agents/{cto,frontend,backend,n8n}.md` and are dispatched via the
+> **Implementation status (2026-07-25):** IMPLEMENTED. Agent definitions live in
+> `~/.claude/agents/{cto,frontend,backend,n8n,marketing}.md` and are dispatched via the
 > Agent tool (`subagent_type: "frontend"` etc.). New agent files register on the
 > next Claude Code session start.
 
@@ -22,14 +22,14 @@
 │                                             │
 │  Spec-Driven Development · Architecture     │
 │  Decision-Making · Task Delegation          │
-├────────────┬──────────────┬─────────────────┤
-│            │              │                 │
-▼            ▼              ▼                 ▼
-┌──────┐  ┌──────┐  ┌────────────┐  ┌────────────┐
-│  FE  │  │  BE  │  │ N8N/Auto   │  │  (Future)  │
-│Agent │  │Agent │  │  Agent     │  │  Agents    │
-│Sonnet│  │Sonnet│  │  Sonnet    │  │            │
-└──────┘  └──────┘  └────────────┘  └────────────┘
+├────────────┬──────────────┬─────────────────┬──────────────┤
+│            │              │                 │              │
+▼            ▼              ▼                 ▼              ▼
+┌──────┐  ┌──────┐  ┌────────────┐  ┌────────────┐  ┌────────────┐
+│  FE  │  │  BE  │  │ N8N/Auto   │  │ Marketing  │  │  (Future)  │
+│Agent │  │Agent │  │  Agent     │  │   Agent    │  │  Agents    │
+│Sonnet│  │Sonnet│  │  Sonnet    │  │  Sonnet    │  │            │
+└──────┘  └──────┘  └────────────┘  └────────────┘  └────────────┘
 ```
 
 ## Model Assignment
@@ -40,6 +40,7 @@
 | Frontend Engineer    | `sonnet`      | Fast implementation with design awareness   |
 | Backend Engineer     | `sonnet`      | Fast implementation with pattern discipline |
 | N8N / Automation Dev | `sonnet`      | Workflow building and API integration       |
+| Marketing Strategist | `sonnet`      | Fast, high-volume ad-copy and creative iteration |
 
 > Model values are the Agent-tool aliases (`opus` = Opus 4.8, `sonnet` =
 > Sonnet 5). The original plan's `claude-opus-4-6` / `claude-sonnet-4-6` IDs are
@@ -57,9 +58,10 @@ CTO (Opus — main session or `cto` agent)
     ├─ /speckit.plan      → Technical plan
     ├─ /speckit.tasks     → Task breakdown
     │
-    ├─ @frontend [task]   → Agent(subagent_type: "frontend")  builds UI
-    ├─ @backend  [task]   → Agent(subagent_type: "backend")   builds API/logic
-    ├─ @n8n      [task]   → Agent(subagent_type: "n8n")       builds automation
+    ├─ @frontend  [task]  → Agent(subagent_type: "frontend")  builds UI
+    ├─ @backend   [task]  → Agent(subagent_type: "backend")   builds API/logic
+    ├─ @n8n       [task]  → Agent(subagent_type: "n8n")       builds automation
+    ├─ @marketing [task]  → Agent(subagent_type: "marketing") builds ad creative/campaigns
     │
     └─ verification       → CTO reviews all outputs against the spec
 ```
@@ -95,6 +97,7 @@ Full system prompts live in the agent files — that is the source of truth:
 - `~/.claude/agents/frontend.md` — Next.js/React/Expo implementation standards
 - `~/.claude/agents/backend.md` — Laravel DDD modular-monolith standards
 - `~/.claude/agents/n8n.md` — n8n workflow + social/messaging API integration
+- `~/.claude/agents/marketing.md` — Instagram/Facebook ad creative, copy, targeting, and campaign strategy for the mobile-cover business
 
 ## Recommended Skills (per agent)
 
@@ -139,6 +142,13 @@ npx skills add https://github.com/obra/superpowers --skill systematic-debugging
 npx skills add https://github.com/vercel-labs/agent-browser --skill agent-browser
 npx skills add https://github.com/browser-use/browser-use --skill browser-use
 ```
+
+Marketing's skills are already installed as Claude Code plugins (not via `npx skills add`) —
+see the backup repo's README for the full roster. It uses `ui-ux-pro-max` (brand palette/style),
+the 3D-product-render skills (`threejs-webgl`, `react-three-fiber`, `babylonjs-engine`,
+`spline-interactive`, `blender-web-pipeline`, `substance-3d-texturing`), the motion-creative
+skills (`motion-framer`, `lottie-animations`, `animejs`, `lightweight-3d-effects`), and `dataviz`
+for ad-performance reporting.
 
 > Note: the original plan also listed "Claude.ai Platform Skills"
 > (`engineering:architecture`, `design:design-critique`, …). Those are

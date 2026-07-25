@@ -7,7 +7,7 @@ Invocation intent: `delegate <backend> [model] — <task>` or `delegate @<agent>
 | Backend | Best for | Mechanism | Default model |
 |---|---|---|---|
 | `claude` | Cheaper/faster Claude for well-scoped execution while Opus keeps planning | **Agent tool** (native subagent) | `sonnet` (Sonnet 5) |
-| `@frontend` `@backend` `@n8n` `@cto` | Specialist role agents (multi-agent orchestration) | **Agent tool** with `subagent_type: "<name>"` | per agent def |
+| `@frontend` `@backend` `@n8n` `@cto` `@marketing` | Specialist role agents (multi-agent orchestration) | **Agent tool** with `subagent_type: "<name>"` | per agent def |
 | `agy` | Autonomous implementation in the repo (Antigravity agent, tools + edits) | `agy` CLI via `delegate.sh` | agy's own default |
 | `gemini` | Fast one-shot answer / big-context read / cross-model second opinion | `gemini` CLI via `delegate.sh` | `gemini-3.1-pro` |
 
@@ -26,7 +26,7 @@ Use Claude Code's **Agent tool** (do NOT shell out). Opus stays in charge; the s
 Example: "delegate claude sonnet — write unit tests for orders.service.ts" →
 call Agent with `subagent_type: "general-purpose"`, `model: "sonnet"`, and a prompt containing the full task + acceptance criteria.
 
-### Specialist agents — `@cto`, `@frontend`, `@backend`, `@n8n`
+### Specialist agents — `@cto`, `@frontend`, `@backend`, `@n8n`, `@marketing`
 
 The Multi-Agent Delegation System (see `ORCHESTRATION.md` in this dir) defines role agents in `~/.claude/agents/`:
 
@@ -36,6 +36,7 @@ The Multi-Agent Delegation System (see `ORCHESTRATION.md` in this dir) defines r
 | `@frontend` | `frontend` | sonnet | Next.js/React/Expo implementation — UI, state, responsive design |
 | `@backend` | `backend` | sonnet | Laravel/Node/FastAPI — DDD modular monolith, APIs, DB, security |
 | `@n8n` | `n8n` | sonnet | n8n workflows, social media APIs, Evolution API (WhatsApp), webhooks |
+| `@marketing` | `marketing` | sonnet | Instagram/Facebook ad creative, copywriting, targeting, and campaign strategy for the mobile-cover business. Hands off publishing to `@n8n`, coded pages to `@frontend`. |
 
 - Route `delegate @frontend — <task>` → Agent tool with `subagent_type: "frontend"` (same for the others). The agent's system prompt, model, and standards come from its definition file — don't restate them; DO restate all task context (the agent sees none of this conversation).
 - Embed the delegation contract in the prompt: task id, spec reference, context, requirements, constraints, acceptance criteria, blockers (format in `ORCHESTRATION.md`).
@@ -103,7 +104,6 @@ For specialist agents, use the delegation contract from `ORCHESTRATION.md` inste
 ## Setup / troubleshooting
 
 - **Auth:** `gemini` and `agy` are logged in via the user's Google account (OAuth) — no API key needed.
-- **Allowlist:** `gemini`, `agy`, and `delegate.sh` are permitted in the lean-ctx shell allowlist. On a new machine, re-run `lean-ctx allow <name>` for each.
 - **Gemini quota (known):** the account returns `429 — free_tier limit: 0` for `gemini-3.1-pro`. Until billing/quota is enabled, `gemini` delegations fail with a quota error — enable billing or pick a model your tier allows. (`agy` uses the Antigravity plan and is unaffected.)
 - **Spec Kit:** `specify` CLI is installed globally; `/speckit.*` commands are per-project (`specify init . --integration claude`).
-- Invoke helper **by path**, never `bash delegate.sh` (the `bash` command word is blocked by the allowlist).
+- Invoke helper **by path** (e.g. `~/.claude/skills/delegate/delegate.sh`), not by relying on it being on `$PATH`.

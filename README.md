@@ -33,7 +33,8 @@ logs, telemetry; regenerates on first run). None of that belongs in git.
 - `agents-skills/` — mirrors `~/.agents/skills/`, the shared skill pack that the 5 symlinked
   entries in `~/.claude/skills/` point into (`frontend-design`, `nextjs-app-router-patterns`,
   `redux-toolkit`, `typescript-best-practices`, `vercel-react-best-practices`)
-- `claude/agents/` — four custom subagent definitions (`cto`, `frontend`, `backend`, `n8n`) used
+- `claude/agents/` — five custom subagent definitions (`cto`, `frontend`, `backend`, `n8n`,
+  `marketing`) used
   by the `delegate` skill's multi-agent orchestration
 
 Of the 36 mirrored skill directories, most (everything except `delegate`, `graphify`, and
@@ -141,6 +142,7 @@ Three things still bring their own hooks without touching `settings.json`:
 | `frontend` | Next.js/React/React Native implementation — UI, state, responsive design. | `delegate @frontend — build the settings page per spec.md` |
 | `backend` | Laravel/Node/FastAPI — DDD modular monolith, APIs, DB schemas, security. | `delegate @backend — implement the /orders endpoint per spec.md` |
 | `n8n` | n8n workflows, social/messaging API integrations (Evolution API/WhatsApp, LinkedIn, X), webhooks. | `delegate @n8n — build a workflow that posts new orders to Slack` |
+| `marketing` | Instagram/Facebook (Meta) ad creative, copywriting, targeting, and campaign strategy for the mobile-cover business. Hands off publishing to `@n8n`, coded pages to `@frontend`. | `delegate @marketing — 3 ad concepts for our new iPhone 17 case launch` |
 
 ### Skills (`claude/skills/`)
 
